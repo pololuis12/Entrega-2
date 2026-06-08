@@ -124,7 +124,7 @@ doc.add_paragraph()
 
 info_lines = [
     ('Entrega:', 'Entrega 2'),
-    ('Repositorio:', 'https://github.com/pololuis12/Entrega2'),
+    ('Repositorio:', 'https://github.com/pololuis12/Entrega-2'),
     ('Tecnología:', 'Python / Flask · PostgreSQL · Docker · GitHub Actions'),
     ('Fecha:', '2026'),
 ]
@@ -413,7 +413,7 @@ add_paragraph(doc, 'Pasos de ejecución:', bold=True)
 
 add_code_block(doc,
     '# Clonar el repositorio\n'
-    'git clone https://github.com/pololuis12/Entrega2.git\n'
+    'git clone https://github.com/pololuis12/Entrega-2\n'
     'cd Entrega2\n\n'
     '# Construir y levantar los contenedores\n'
     'docker compose up --build -d\n\n'
