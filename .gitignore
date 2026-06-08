@@ -5,3 +5,6 @@ __pycache__/
 *.egg-info/
 dist/
 .DS_Store
+entrega2.md
+*.docx
+generar_word.py
