@@ -1,0 +1,54 @@
+name: CI — Sistema de Reservas de Salas
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Entrega2
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir e iniciar contenedores
+        run: docker compose up -d --build
+
+      - name: Esperar a que la aplicación esté disponible
+        run: |
+          echo "Esperando al servicio web..."
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:5000/login > /dev/null 2>&1; then
+              echo "Servicio disponible (intento $i)"
+              exit 0
+            fi
+            echo "Intento $i/30 — esperando 3s..."
+            sleep 3
+          done
+          echo "ERROR: la app no respondió en 90 segundos"
+          exit 1
+
+      - name: Verificar estado de los contenedores
+        run: docker compose ps
+
+      - name: Probar endpoint de login (debe devolver 200)
+        run: |
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:5000/login)
+          echo "HTTP /login: $CODE"
+          [ "$CODE" = "200" ]
+
+      - name: Probar dashboard sin sesión (debe redirigir 302)
+        run: |
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:5000/dashboard)
+          echo "HTTP /dashboard sin sesión: $CODE"
+          [ "$CODE" = "302" ]
+
+      - name: Mostrar logs si algo falló
+        if: failure()
+        run: docker compose logs
