@@ -6,7 +6,7 @@
 ## Repositorio
 
 El proyecto se encuentra disponible en el siguiente repositorio:
-**https://github.com/pololuis12/Entrega2**
+**https://github.com/pololuis12/Entrega-2**
 
 ---
 
